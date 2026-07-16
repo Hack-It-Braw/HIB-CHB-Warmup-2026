@@ -8,8 +8,8 @@ description: |
   The developer exposed a tiny greeter service and forgot to add any bounds
   checks.
 
-  Connect to the service, redirect execution to the hidden win function, and
-  recover the flag from the live instance.
+  Connect to the service, overflow the name buffer, and flip the adjacent
+  access variable to recover the flag from the live instance.
 
 type: "DynamicContainer" # don't touch this value
 value: 1000 # don't touch this value
@@ -29,4 +29,4 @@ scripts:
     start: cd src && docker build -t {{.slug}} .
 
 hints:
-  - "Check the function epilogue and what happens after the read."
+  - "The easiest path is overwriting a nearby variable, not hijacking RIP."

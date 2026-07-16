@@ -1,4 +1,4 @@
-1. Check the binary protections; the challenge is compiled without PIE and stack canaries.
-2. Inspect the `read` size versus the stack buffer size.
-3. Overflow the return address and jump to `win()`.
-4. The function prints `HIB{greet_and_smash}`.
+1. Inspect the `struct session` layout in the binary.
+2. `read(0, state.name, 64)` overflows past the 32-byte buffer into `state.access`.
+3. Overwrite `state.access` with `0x13371337` in little-endian form.
+4. The service prints the dynamic `GZCTF_FLAG` when access is granted.
