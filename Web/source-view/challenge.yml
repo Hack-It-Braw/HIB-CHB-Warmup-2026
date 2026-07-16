@@ -9,16 +9,14 @@ description: |
 
   Browse the application and recover the flag from the running service.
 
-type: "StaticContainer" # don't touch this value
+type: "DynamicContainer" # don't touch this value
 value: 1000 # don't touch this value
-
-flags:
-  - "HIB{traversal_for_the_win}"
 
 provide: "./dist"
 
 container:
-    containerImage: "./src/Dockerfile"
+    flagTemplate: "HIB{source_view_[TEAM_HASH]}"
+    containerImage: "{{.slug}}:latest"
     memoryLimit: 1024
     cpuCount: 2
     storageLimit: 1024

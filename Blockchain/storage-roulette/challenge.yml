@@ -8,14 +8,25 @@ description: |
   A smart contract author stored a "private" secret on chain and assumed that
   made it invisible.
 
-  Recover the secret from the provided contract source and storage dump.
+  Use the live RPC endpoint to inspect the contract storage and recover the
+  hidden flag.
 
-type: "StaticAttachment" # don't touch this value
+type: "DynamicContainer" # don't touch this value
 value: 1000 # don't touch this value
 
-flags:
-  - "HIB{storage_is_public}"
-
 provide: "./dist"
+
+container:
+    flagTemplate: "HIB{storage_roulette_[TEAM_HASH]}"
+    containerImage: "{{.slug}}:latest"
+    memoryLimit: 1024
+    cpuCount: 2
+    storageLimit: 1024
+    exposePort: 5000
+    enableTrafficCapture: true
+
+scripts:
+    start: cd src && docker build -t {{.slug}} .
+
 hints:
   - "In Ethereum, 'private' changes access in Solidity, not read access to chain state."

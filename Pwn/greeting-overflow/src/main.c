@@ -1,8 +1,13 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <unistd.h>
 
 void win(void) {
-    puts("HIB{greet_and_smash}");
+    const char *flag = getenv("GZCTF_FLAG");
+    if (!flag) {
+        flag = "HIB{greeting_overflow_local}";
+    }
+    puts(flag);
 }
 
 int main(void) {
