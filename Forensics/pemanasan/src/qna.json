@@ -1,0 +1,44 @@
+[
+  {
+    "num": 1,
+    "question": "What's the victim's IP address?",
+    "format": "xx.xx.xx.xx",
+    "answer": "172.18.0.1"
+  },
+  {
+    "num": 2,
+    "question": "What's the attacker IP address?",
+    "format": "xx.xx.xx.xx",
+    "answer": "172.26.11.60"
+  },
+  {
+    "num": 3,
+    "question": "What's the CVE ID of the vulnerabilities exploited by the attacker?",
+    "format": "CVE-XXXX-XXXX",
+    "answer": "CVE-2025-55182"
+  },
+  {
+    "num": 4,
+    "question": "What's the first command executed by the attacker?",
+    "format": "-",
+    "answer": "id"
+  },
+  {
+    "num": 5,
+    "question": "The attacker did append the internal file of the victim with some encoded string, what's the decoded of it?",
+    "format": "-",
+    "answer": "semoga_2byte_cepat_dapat_intern"
+  },
+  {
+    "num": 6,
+    "question": "The attacker did plant a malware, what's the full path of it?",
+    "format": "/path/to/abcd",
+    "answer": "/tmp/malware"
+  },
+  {
+    "num": 7,
+    "question": "The attacker did some persistence mechanism, what's the MITRE ATT&CK ID of the technique?",
+    "format": "TXXXX.XXX",
+    "answer": "T1098.004"
+  }
+]

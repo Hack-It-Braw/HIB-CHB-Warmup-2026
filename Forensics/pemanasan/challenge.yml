@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "pemanasan"
+author: "HIB-CHB"
+
+# support markdown & html tags
+description: |
+  Analyze the log and answer the question.
+
+type: "DynamicContainer" # don't touch this value
+value: 1000 # don't touch this value
+
+provide: "./dist"
+
+container:
+    flagTemplate: "HIB{easy_warm_up_log_analysis_[TEAM_HASH]}"
+    containerImage: "{{.slug}}:latest"
+    memoryLimit: 1024
+    cpuCount: 2
+    storageLimit: 1024
+    exposePort: 5000
+    enableTrafficCapture: true
+
+scripts:
+    start: cd src && docker compose up -d --build
+
+hints:
+  - "Just see the log, you will get it"

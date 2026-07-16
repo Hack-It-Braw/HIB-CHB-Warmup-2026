@@ -1,0 +1,8 @@
+services:
+  pemanasan:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${CTF_PORT:-4351}:${CTF_PORT:-4351}"
+    env_file:
+      - .env
