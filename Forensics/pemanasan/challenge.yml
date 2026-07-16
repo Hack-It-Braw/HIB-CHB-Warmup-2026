@@ -18,7 +18,7 @@ container:
     memoryLimit: 1024
     cpuCount: 2
     storageLimit: 1024
-    exposePort: 5000
+    exposePort: 4351
     enableTrafficCapture: true
 
 scripts:
