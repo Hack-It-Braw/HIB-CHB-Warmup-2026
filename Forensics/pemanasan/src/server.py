@@ -59,9 +59,9 @@ def _load_questions(path: Path):
 
 QUESTIONS = _load_questions(QNA_PATH)
 
-FLAG = os.getenv("CTF_FLAG")
+FLAG = os.getenv("GZCTF_FLAG")
 if not FLAG:
-    raise SystemExit("[!] CTF_FLAG env var is required")
+    raise SystemExit("[!] GZCTF_FLAG env var is required")
 
 
 _state_lock = Lock()
