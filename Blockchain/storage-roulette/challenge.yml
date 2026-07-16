@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "storage-roulette"
+author: "HIB-CHB"
+
+# support markdown & html tags
+description: |
+  A smart contract author stored a "private" secret on chain and assumed that
+  made it invisible.
+
+  Recover the secret from the provided contract source and storage dump.
+
+type: "StaticAttachment" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "HIB{storage_is_public}"
+
+provide: "./dist"
+hints:
+  - "In Ethereum, 'private' changes access in Solidity, not read access to chain state."

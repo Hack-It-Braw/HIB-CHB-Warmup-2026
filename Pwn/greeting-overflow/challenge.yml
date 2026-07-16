@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "greeting-overflow"
+author: "HIB-CHB"
+
+# support markdown & html tags
+description: |
+  The developer wrote a tiny greeter and forgot to add any bounds checks.
+
+  Exploit the binary locally and redirect execution to the hidden win
+  function.
+
+type: "StaticAttachment" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "HIB{greet_and_smash}"
+
+provide: "./dist"
+hints:
+  - "Check the function epilogue and what happens after the read."
