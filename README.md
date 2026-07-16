@@ -5,9 +5,9 @@ Private collaborative repository for the HIB CHB 2026 warmup event.
 ## Event
 
 - Event title: `HIB-CHB-Warmup-2026`
-- Start: August 7, 2026 09:00 America/New_York
-- End: August 7, 2026 15:00 America/New_York
-- Stored in `.gzevent` as UTC: `2026-08-07T13:00:00Z` to `2026-08-07T19:00:00Z`
+- Start: August 7, 2026 09:00 Asia/Jakarta
+- End: August 7, 2026 15:00 Asia/Jakarta
+- Stored in `.gzevent` as UTC: `2026-08-07T02:00:00Z` to `2026-08-07T08:00:00Z`
 
 ## Purpose
 
