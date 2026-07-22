@@ -20,7 +20,7 @@ provide: "./dist"
 container:
   flagTemplate: "HIBCHB26{c0mpl14nc3_15_4_m4773r_0f_p4p3rw0rk_[TEAM_HASH]}"
   containerImage: "{{.slug}}:latest"
-  memoryLimit: 2048
+  memoryLimit: 1024
   cpuCount: 2
   storageLimit: 1024
   exposePort: 443
