@@ -3,6 +3,4 @@ services:
     build: .
     restart: unless-stopped
     ports:
-      - "${CTF_PORT:-4351}:${CTF_PORT:-4351}"
-    env_file:
-      - .env
+      - "4351:4351"

@@ -9,10 +9,10 @@ from pathlib import Path
 from threading import Lock
 import socketserver
 
-HOST = os.getenv("CTF_HOST")
-PORT = int(os.getenv("CTF_PORT"))
+HOST = os.getenv("CTF_HOST", "0.0.0.0")
+PORT = int(os.getenv("CTF_PORT", 4351))
 
-_timeout_env = os.getenv("CTF_TIMEOUT", "").strip()
+_timeout_env = os.getenv("CTF_TIMEOUT", "7").strip()
 TIMEOUT = float(_timeout_env) if _timeout_env else None
 
 RATE_LIMIT = int(os.getenv("CTF_RATE_LIMIT", "10"))
@@ -20,7 +20,7 @@ RATE_WINDOW = int(os.getenv("CTF_RATE_WINDOW", "60"))
 
 BANNER = """
 =========================================================
-          WELCOME TO THE HackItBraw FORENSICS CHALLENGE!
+      WELCOME TO THE HackItBraw FORENSICS CHALLENGE!
 =========================================================
 """
 
@@ -59,7 +59,7 @@ def _load_questions(path: Path):
 
 QUESTIONS = _load_questions(QNA_PATH)
 
-FLAG = os.getenv("GZCTF_FLAG")
+FLAG = os.getenv("GZCTF_FLAG", "HIB{easy_warm_up_log_analysis}")
 if not FLAG:
     raise SystemExit("[!] GZCTF_FLAG env var is required")
 
