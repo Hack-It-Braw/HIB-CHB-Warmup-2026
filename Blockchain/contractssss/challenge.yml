@@ -15,7 +15,7 @@ value: 1000 # don't touch this value
 provide: "./dist"
 
 container:
-    flagTemplate: "HIBCHB26{a_contract_can_call_another_contract_[TEAM_HASH]}"
+    flagTemplate: "HIBCHB26{a_contract_can_call_another_contract}"
     containerImage: "{{.slug}}:latest"
     memoryLimit: 1024
     cpuCount: 2
