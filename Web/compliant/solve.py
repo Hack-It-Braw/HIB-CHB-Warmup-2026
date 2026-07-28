@@ -33,7 +33,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Local solver for the Compliant challenge."
     )
-    parser.add_argument("--target", default="https://localhost:8443")
+    parser.add_argument("--target", default="http://localhost:8443")
     parser.add_argument("--replicas", type=int, default=3)
     parser.add_argument("--workers", type=int, default=48)
     parser.add_argument("--marker-size", type=int, default=512)

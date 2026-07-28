@@ -9,12 +9,12 @@ Players receive the source archive from `dist/` and interact with the deployed H
 ```bash
 cd Web/compliant/src
 docker compose up -d --build
-curl -k https://127.0.0.1:8443/
+curl http://127.0.0.1:8443/
 ```
 
 The solver can be run locally with:
 
 ```bash
 cd Web/compliant
-python3 solver/solve.py --target https://127.0.0.1:8443
+python3 solver/solve.py --target http://127.0.0.1:8443
 ```

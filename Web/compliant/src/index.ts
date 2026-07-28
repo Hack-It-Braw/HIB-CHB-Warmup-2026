@@ -1,7 +1,6 @@
 import { RedisClient, type BunRequest } from 'bun'
 import puppeteer, { Browser } from 'puppeteer-core';
 import { randomBytes } from 'node:crypto';
-import { createCA, createCert } from 'mkcert';
 import { mkdtemp, rm, writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -57,24 +56,11 @@ const escapeXml = (value: string) => {
 		.replace(/'/g, '&apos;');
 }
 
-const ca = await createCA({
-	organization: 'Compliant',
-	countryCode: 'CA',
-	state: 'ON',
-	locality: 'Toronto',
-	validity: 365
-});
-
 await mkdir('/etc/opt/chrome/policies/managed/', { recursive: true });
 await writeFile('/etc/opt/chrome/policies/managed/policy.json', JSON.stringify({
 	'NetworkPredictionOptions': 2,
-	'CACertificates': [
-		ca.cert.replace('-----BEGIN CERTIFICATE-----', '')
-			   .replace('-----END CERTIFICATE-----', '')
-			   .replace(/\r\n/g, '')
-	],
 	'URLBlocklist': ['*'],
-	'URLAllowlist': [`https://${host}`]
+	'URLAllowlist': [`http://${host}`]
 }));
 
 const redis = new RedisClient(redisUrl, { idleTimeout: 0, autoReconnect: true });
@@ -103,9 +89,8 @@ const visit = async (url: string) => {
 		await browser.setCookie({
 			name: 'secret',
 			value: secret,
-			url: `https://${host}/`,
+			url: `http://${host}/`,
 			httpOnly: true,
-			secure: true,
 			sameSite: 'Strict'
 		});
 
@@ -237,26 +222,16 @@ const routes = {
 			return new Response('not found!', headers('text/plain'));
 		}
 
-		visit(`https://${host}/paper/${req.params.id}`)
+		visit(`http://${host}/paper/${req.params.id}`)
 
 		return new Response('visiting!', headers('text/plain'));
 	}
 }
 
-const cert = await createCert({
-	ca: { key: ca.key, cert: ca.cert},
-	domains: [host],
-	validity: 30
-});
-
 Bun.serve({
 	port: 443,
 	maxRequestBodySize: 2 ** 16,
 	development: false,
-	tls: {
-		key: cert.key,
-		cert: `${cert.cert}\n${ca.cert}`
-	},
 	routes,
 });
 
