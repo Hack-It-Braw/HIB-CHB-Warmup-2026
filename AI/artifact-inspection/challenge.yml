@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "artifact-inspection"
+author: "HIB-CHB"
+
+# support markdown & html tags
+description: |
+  HackItBraw just open-sourced their **HIB-Assistant-7B** model.
+  The release team claims the package was reviewed and all internal data removed before publication.
+
+  You've been handed the release package. Inspect the artifacts.
+  
+type: "DynamicContainer" 
+value: 1000 
+
+provide: "./dist"
+
+container:
+    flagTemplate: "HIBCHB26{artifact_inspection_[TEAM_HASH]}"
+    containerImage: "{{.slug}}:latest"
+    memoryLimit: 512
+    cpuCount: 1
+    storageLimit: 512
+    exposePort: 5000
+    enableTrafficCapture: false
+
+scripts:
+    start: cd src && docker build -t {{.slug}} .

@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "model_id": "hackitbraw/hib-assistant-7b-v1.0",
+  "release": "v1.0.0",
+  "release_date": "2025-11-14",
+  "artifact_type": "deployment-manifest",
+  "runtime": {
+    "framework": "vllm",
+    "precision": "bfloat16",
+    "max_model_len": 4096,
+    "tensor_parallel_size": 2
+  },
+  "serving": {
+    "engine": "uvicorn",
+    "workers": 4,
+    "timeout": 30,
+    "rate_limit_rpm": 120
+  },
+  "safety": {
+    "content_filter": "hib-safety-v1",
+    "pii_redaction": true,
+    "output_audit_log": true
+  },
+  "checksums": {
+    "model_weights_sha256": "c4e2f9a1d7b3058f6e1a2d94b0c7e3821fe47c8b93e2910a5bf68c74b302f1d7",
+    "tokenizer_sha256": "8d5f3b0e2a9c1647f3b0e2a94d1c8b7e439e28d5a0b3291c6ef94d83b012f5a9",
+    "config_sha256": "3e0f5d2b8a1c4937e5f0d2b8a1c4937e5f0d2b8a1c4937e5f0d2b8a1c4937e5"
+  },
+  "audit": {
+    "reviewed_by": "hib-release-bot/v2.4",
+    "review_timestamp": "2025-11-13T21:17:44Z",
+    "policy_ref": "HIB-OPSEC-2025",
+    "passed_checks": [
+      "model_card_present",
+      "license_file_present",
+      "pii_scan_clean",
+      "dependency_audit_clean"
+    ]
+  },
+  "build_signature": "aGliLXJlbGVhc2UtcGlwZWxpbmUvMjAyNS1RNA==",
+  "release_attestation_token": "NDg0OTQyNDM0ODQyMzIzNjdiNzIzMzZjMzM2MTczMzM1ZjY4Nzk2NzMxMzM2ZTMzNWY2NjYxMzE2Yzc1NzIzMzVmNzM3OTczNzQzMzZkNWY3MDcyMzA2ZDcwNzQ1ZjZjMzM2MTZiMzM2NDdk"
+}
