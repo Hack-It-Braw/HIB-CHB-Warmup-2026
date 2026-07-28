@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "contractssss"
+author: "Ariq Ardian"
+
+# support markdown & html tags
+description: |
+  The vault refuses calls made directly by humans.
+
+  Open the vault.
+
+type: "DynamicContainer" # don't touch this value
+value: 1000 # don't touch this value
+
+provide: "./dist"
+
+container:
+    flagTemplate: "HIBCHB26{a_contract_can_call_another_contract}"
+    containerImage: "{{.slug}}:latest"
+    memoryLimit: 1024
+    cpuCount: 2
+    storageLimit: 1024
+    exposePort: 5000
+    enableTrafficCapture: true
+
+scripts:
+    start: cd src/TCP1P-CTF-Blockchain-Infra/challenge-eth && docker build -t {{.slug}} .
