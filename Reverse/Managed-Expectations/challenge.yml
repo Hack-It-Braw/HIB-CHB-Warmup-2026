@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Managed-Expectations"
+author: "Avocado"
+
+# support markdown & html tags
+description: |
+  Our licensing team swears the key check is "compiled, so nobody can read it."
+
+type: "StaticAttachment" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "HIBCHB26{r3fl3ct0r_r34d5_my_m1nd}"
+
+provide: "./dist"
