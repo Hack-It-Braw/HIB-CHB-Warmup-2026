@@ -24,4 +24,4 @@ container:
     enableTrafficCapture: true
 
 scripts:
-    start: cd src/TCP1P-CTF-Blockchain-Infra/challenge-eth && docker build -t {{.slug}} .
+    start: cd src && docker build -t {{.slug}} .
