@@ -24,4 +24,8 @@ container:
     enableTrafficCapture: true
 
 scripts:
-    start: cd src && docker build -t {{.slug}} .
+    start: cd src && docker compose -p {{.slug}} up --build -d
+    stop: cd src && docker compose -p {{.slug}} down --volumes
+    restart:
+        interval: 15m
+        execute: cd src && docker compose -p {{.slug}} restart
