@@ -3,6 +3,7 @@ FROM dimasmaualana/eth:latest
 ENV LAUNCHER_PORT=5000
 
 COPY deploy/ /home/ctf/
+COPY .env /home/ctf/.env
 
 COPY contracts /tmp/contracts
 

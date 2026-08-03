@@ -1,8 +1,26 @@
 import json
+import os
 from pathlib import Path
 
 import sandbox
 from web3 import Web3
+
+def load_flag_from_env_file(path: Path = Path("/home/ctf/.env")) -> None:
+    """Load FLAG for image-based GZCLI deployments that do not run Compose."""
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except FileNotFoundError:
+        return
+
+    for line in lines:
+        line = line.strip()
+        if line and not line.startswith("#") and line.startswith("FLAG="):
+            os.environ["FLAG"] = line[5:]
+            return
+
+
+load_flag_from_env_file()
+
 
 def set_balance(web3: Web3, account_address: str, amount: int):
     res = web3.provider.make_request(
