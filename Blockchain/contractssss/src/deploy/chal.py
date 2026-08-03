@@ -3,22 +3,28 @@ import os
 from pathlib import Path
 
 
-def load_flag_from_env_file(path: Path = Path("/home/ctf/.env")) -> None:
-    """Load FLAG for image-based GZCLI deployments that do not run Compose."""
+def configure_flag(path: Path = Path("/home/ctf/.env")) -> None:
+    """Prefer the platform flag; use .env only for local image testing."""
+    platform_flag = os.getenv("GZCTF_FLAG")
+    if platform_flag:
+        os.environ["FLAG"] = platform_flag
+        return
+
     try:
-        lines = path.read_text(encoding="utf-8").splitlines()
+        env_lines = path.read_text(encoding="utf-8").splitlines()
     except FileNotFoundError:
         return
 
-    for line in lines:
+    for line in env_lines:
         line = line.strip()
         if line and not line.startswith("#") and line.startswith("FLAG="):
-            os.environ["FLAG"] = line[5:]
-            os.environ["GZCTF_FLAG"] = line[5:]
+            local_flag = line[5:]
+            os.environ["FLAG"] = local_flag
+            os.environ["GZCTF_FLAG"] = local_flag
             return
 
 
-load_flag_from_env_file()
+configure_flag()
 
 import sandbox
 from web3 import Web3
