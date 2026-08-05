@@ -4,9 +4,9 @@ name: "bokobokobokobokobo"
 author: "Suisayy"
 
 description: |
-  A tiny 64-bit baby pwn challenge.
+  A rainy 64-bit baby pwn challenge.
 
-  Call the win function with the right parameters and claim the flag.
+  Kobo left a win function behind two bokobo parameters. Ret2win L1k3 th1s and claim the flag.
 
 type: "DynamicContainer"
 value: 500
@@ -14,7 +14,7 @@ value: 500
 provide: "./dist"
 
 container:
-  flagTemplate: "HIB{bokobokobokobokobo_[TEAM_HASH]}"
+  flagTemplate: "HIBCHB26{k0b0_k4n43ru_L1k3_th1s_[TEAM_HASH]}"
   containerImage: "{{.slug}}:latest"
   memoryLimit: 512
   cpuCount: 1

@@ -15,7 +15,7 @@ void pop_rsi_ret(void) {
 void win(unsigned long first, unsigned long second) {
     const char *flag = getenv("GZCTF_FLAG");
     if (!flag) {
-        flag = "HIB{bokobokobokobokobo_local}";
+        flag = "HIBCHB26{k0b0_k4n43ru_L1k3_th1s_local}";
     }
 
     if (first == 0x626f6b6f626f6b6f && second == 0x626f6b6f626f6b6f) {
@@ -36,7 +36,7 @@ void vuln(void) {
     char buf[40];
 
     puts("bokobokobokobokobo");
-    puts("say something:");
+    puts("rain shaman says:");
     read(0, buf, 160);
     puts("bye");
 }

