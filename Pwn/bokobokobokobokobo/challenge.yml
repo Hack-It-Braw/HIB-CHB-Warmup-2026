@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "bokobokobokobokobo"
+author: "Suisayy"
+
+description: |
+  A tiny 64-bit baby pwn challenge.
+
+  Call the win function with the right parameters and claim the flag.
+
+type: "DynamicContainer"
+value: 500
+
+provide: "./dist"
+
+container:
+  flagTemplate: "HIB{bokobokobokobokobo_[TEAM_HASH]}"
+  containerImage: "{{.slug}}:latest"
+  memoryLimit: 512
+  cpuCount: 1
+  storageLimit: 512
+  exposePort: 5000
+  enableTrafficCapture: true
+
+scripts:
+  start: cd src && docker build -t {{.slug}} .
