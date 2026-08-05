@@ -4,9 +4,7 @@ name: "bokobokobokobokobo"
 author: "Suisayy"
 
 description: |
-  A rainy 64-bit baby pwn challenge.
-
-  Kobo left a win function behind two bokobo parameters. Ret2win L1k3 th1s and claim the flag.
+  Simple ret2win challenge
 
 type: "DynamicContainer"
 value: 500
