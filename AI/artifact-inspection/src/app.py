@@ -16,7 +16,7 @@ ALLOWED_FILES = {
 # It is encoded using the HIB archive standard (b64(hex)) before being embedded
 # in the deployment manifest, mirroring how the release pipeline serializes
 # operational configuration snapshots.
-_FLAG = os.environ.get("FLAG")
+_FLAG = os.environ.get("FLAG") or os.environ.get("GZCTF_FLAG") or "HIBCHB26{flag_not_configured}"
 _flag_hex = _FLAG.encode().hex()
 _ATTESTATION_TOKEN = base64.b64encode(_flag_hex.encode()).decode()
 
